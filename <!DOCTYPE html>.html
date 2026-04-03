@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Satisfaction Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #1e3a8a;
+            padding-bottom: 20px;
+        }
+        .logo-placeholder {
+            width: 60px;
+            height: 60px;
+            background: #1e3a8a;
+            border-radius: 8px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        h1 {
+            color: #1e3a8a;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .intro-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .question-block {
+            margin-bottom: 28px;
+        }
+        .question-title {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+        .emoji {
+            font-size: 20px;
+        }
+        .rating-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 8px;
+        }
+        .rating-btn {
+            padding: 12px 8px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .rating-btn:hover {
+            border-color: #1e3a8a;
+            background: #f0f4ff;
+        }
+        .rating-btn.selected {
+            color: white;
+            font-weight: 600;
+        }
+        .rating-btn.excellent {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        .rating-btn.very-good {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .rating-btn.good {
+            background: #f59e0b;
+            color: white;
+            border-color: #f59e0b;
+        }
+        .rating-btn.needs-improvement {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+        .form-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+        .section-title {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: border 0.2s;
+        }
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            background: #f0fdf4;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .success-message.show {
+            display: block;
+        }
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .success-message h2 {
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+        .success-message p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .reset-btn {
+            padding: 10px 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-placeholder">🏢</div>
+            <h1>Guest Satisfaction Survey</h1>
+            <p class="intro-text">We kindly ask you to take a moment to evaluate the services provided. Your feedback helps us improve quality and better meet your expectations.</p>
+        </div>
+
+        <form id="surveyForm" action="https://formspree.io/f/xwvwnwwq" method="POST">
+            <div class="question-block">
+                <div class="question-title">
+                    <span class="emoji">🍽️</span>
+                    Quality and taste of food
+                </div>
+                <div class="rating-options">
+                    <button type="button" class="rating-btn excellent" data-value="Excellent" data-question="q1_food">😍 Excellent</button>
+                    <button type="button" class="rating-btn very-good" data-value="Very Good" data-question="q1_food">😊 Very Good</button>
+                    <button type="button" class="rating-btn good" data-value="Good" data-question="q1_food">🙂 Good</button>
+                    <button type="button" class="rating-btn needs-improvement" data-value="Needs Improvement" data-question="q1_food">😕 Needs Improvement</button>
+                </div>
+                <input type="hidden" id="q1_food" name="q1_food" value="">
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">
+                    <span class="emoji">📋</span>
+                    Variety of the daily menu
+                </div>
+                <div class="rating-options">
+                    <button type="button" class="rating-btn excellent" data-value="Excellent" data-question="q2_variety">😍 Excellent</button>
+                    <button type="button" class="rating-btn very-good" data-value="Very Good" data-question="q2_variety">😊 Very Good</button>
+                    <button type="button" class="rating-btn good" data-value="Good" data-question="q2_variety">🙂 Good</button>
+                    <button type="button" class="rating-btn needs-improvement" data-value="Needs Improvement" data-question="q2_variety">😕 Needs Improvement</button>
+                </div>
+                <input type="hidden" id="q2_variety" name="q2_variety" value="">
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">
+                    <span class="emoji">👥</span>
+                    Staff behavior
+                </div>
+                <div class="rating-options">
+                    <button type="button" class="rating-btn excellent" data-value="Excellent" data-question="q3_staff">😍 Excellent</button>
+                    <button type="button" class="rating-btn very-good" data-value="Very Good" data-question="q3_staff">😊 Very Good</button>
+                    <button type="button" class="rating-btn good" data-value="Good" data-question="q3_staff">🙂 Good</button>
+                    <button type="button" class="rating-btn needs-improvement" data-value="Needs Improvement" data-question="q3_staff">😕 Needs Improvement</button>
+                </div>
+                <input type="hidden" id="q3_staff" name="q3_staff" value="">
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">
+                    <span class="emoji">🧹</span>
+                    Overall cleanliness of the cafeteria
+                </div>
+                <div class="rating-options">
+                    <button type="button" class="rating-btn excellent" data-value="Excellent" data-question="q4_clean">😍 Excellent</button>
+                    <button type="button" class="rating-btn very-good" data-value="Very Good" data-question="q4_clean">😊 Very Good</button>
+                    <button type="button" class="rating-btn good" data-value="Good" data-question="q4_clean">🙂 Good</button>
+                    <button type="button" class="rating-btn needs-improvement" data-value="Needs Improvement" data-question="q4_clean">😕 Needs Improvement</button>
+                </div>
+                <input type="hidden" id="q4_clean" name="q4_clean" value="">
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">
+                    <span class="emoji">⭐</span>
+                    Overall service level
+                </div>
+                <div class="rating-options">
+                    <button type="button" class="rating-btn excellent" data-value="Excellent" data-question="q5_service">😍 Excellent</button>
+                    <button type="button" class="rating-btn very-good" data-value="Very Good" data-question="q5_service">😊 Very Good</button>
+                    <button type="button" class="rating-btn good" data-value="Good" data-question="q5_service">🙂 Good</button>
+                    <button type="button" class="rating-btn needs-improvement" data-value="Needs Improvement" data-question="q5_service">😕 Needs Improvement</button>
+                </div>
+                <input type="hidden" id="q5_service" name="q5_service" value="">
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">Your Comments & Suggestions</div>
+                <textarea name="comments" placeholder="Please share any additional feedback or suggestions..."></textarea>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">Guest Information (Optional)</div>
+                <div class="form-grid">
+                    <input type="text" name="guest_name" placeholder="Name">
+                    <input type="email" name="guest_email" placeholder="Email">
+                </div>
+                <div class="form-grid">
+                    <input type="tel" name="guest_phone" placeholder="Phone Number">
+                    <input type="text" name="location" placeholder="Building / Location">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✅</div>
+            <h2>Thank You!</h2>
+            <p>Your feedback has been received and sent to our team.</p>
+            <button class="reset-btn" onclick="location.reload()">New Survey</button>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.rating-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const questionId = this.dataset.question;
+                const value = this.dataset.value;
+                
+                document.querySelectorAll(`[data-question="${questionId}"]`).forEach(sibling => {
+                    sibling.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                
+                document.getElementById(questionId).value = value;
+            });
+        });
+
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('surveyForm').style.display = 'none';
+                    document.getElementById('successMessage').classList.add('show');
+                } else {
+                    alert('There was an error submitting your feedback. Please try again.');
+                }
+            }).catch(error => {
+                alert('There was an error submitting your feedback. Please try again.');
+            });
+        });
+    </script>
+</body>
+</html>
